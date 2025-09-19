@@ -40,12 +40,3 @@ def create_app():
         return flask.Response(json.dumps({"error":"LBS must be numeric"}), 400)
 
     return server_app
-
-def serve_app():
-    from waitress import serve
-    print("Now hosting on port 80")
-    app = create_app()
-    serve(app, port=80)
-
-if __name__ == "__main__":
-    serve_app()
